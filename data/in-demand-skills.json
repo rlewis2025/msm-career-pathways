@@ -1,0 +1,106 @@
+{
+  "program": "msm",
+  "programName": "MS in Management",
+  "source": "MRE Entry-Level Roles & Skills Intelligence (27 October 2026)",
+  "sourceURL": "https://docs.google.com/document/d/1lJOsqR8vA87h49KnvtLWwyQbdhiqRd_2/edit",
+  "planAnchor": "strategies",
+  "planSelect": "msmPlanTarget",
+  "roles": [
+    {
+      "id": "msm-1",
+      "title": "Business Operations Intern",
+      "codes": "[J33]",
+      "hard": "Excel; KPI reporting; operational process mapping; PowerPoint.",
+      "soft": "Initiative; prioritization; team ownership.",
+      "evidence": "Show workflow redesign with time/cost savings and implementation ownership.",
+      "eligibility": "MassMutual 2027 example targets undergraduate timelines; MSM students must verify masters eligibility or pursue analogous openings.",
+      "stage": "internship",
+      "builderKey": "operations-role",
+      "planValue": "path-operations"
+    },
+    {
+      "id": "msm-2",
+      "title": "Sales / Commercial Strategy Intern",
+      "codes": "[J34]",
+      "hard": "CRM; account research; pipeline metrics; lead qualification.",
+      "soft": "Relationship-building; listening; resilience.",
+      "evidence": "Demonstrate prospect segmentation and discovery-call coaching reflection.",
+      "eligibility": "Inmar 2027 sample uses degree-enrollment rules; verify master eligibility before referral.",
+      "stage": "internship",
+      "builderKey": "account-manager",
+      "planValue": "path-marketing"
+    },
+    {
+      "id": "msm-3",
+      "title": "HR / People Operations Intern",
+      "codes": "[J35]",
+      "hard": "Workforce metrics; Excel; research; people-process documentation.",
+      "soft": "Confidentiality; emotional intelligence; verbal clarity.",
+      "evidence": "Analyze retention/engagement metric and deliver employee-facing message.",
+      "eligibility": "Fidelity sample is undergraduate; for MSM seek graduate-eligible HR projects/roles.",
+      "stage": "internship",
+      "builderKey": "hr-bp",
+      "planValue": "path-hr"
+    },
+    {
+      "id": "msm-4",
+      "title": "Project / Transformation Intern",
+      "codes": "[J36]",
+      "hard": "PM trackers; milestone/dependency management; Excel; issue logs.",
+      "soft": "Facilitation; stakeholder communication; adaptability.",
+      "evidence": "Create project risk register with escalation and recovery plan.",
+      "eligibility": "DP World project example in Charlotte; confirm degree and term eligibility.",
+      "stage": "internship",
+      "builderKey": "operations-role",
+      "planValue": "path-operations"
+    },
+    {
+      "id": "msm-5",
+      "title": "Business / Commercial Rotational Associate",
+      "codes": "[J23]",
+      "hard": "Excel; commercial analysis; project planning; financial literacy.",
+      "soft": "Leadership potential; adaptability; stakeholder influence.",
+      "evidence": "Explain a cross-functional change and why the trade-off was worthwhile.",
+      "eligibility": "Avangrid 2027 explicitly considers bachelor or master graduates, subject to degree/date/location terms.",
+      "stage": "full-time",
+      "builderKey": "strategy",
+      "planValue": "path-general-management"
+    },
+    {
+      "id": "msm-6",
+      "title": "Management / Operations Development Associate",
+      "codes": "[J37]",
+      "hard": "Process improvement; Power BI/Excel; strategic analysis; AI-assisted efficiency.",
+      "soft": "Ownership; learning agility; change management.",
+      "evidence": "Present cost/service tradeoff and an adoption plan with metric owner.",
+      "eligibility": "Albemarle LAUNCH 2027 Charlotte sample has GPA and development/rotation conditions; check degree fit.",
+      "stage": "full-time",
+      "builderKey": "operations-role",
+      "planValue": "path-operations"
+    },
+    {
+      "id": "msm-7",
+      "title": "Consulting Business Analyst (selective)",
+      "codes": "[J38]",
+      "hard": "Market sizing; Excel models; interviews; industry research; slides.",
+      "soft": "Structured problem solving; executive presence; coachability.",
+      "evidence": "Complete 20-minute case: hypothesis, math, insight and client recommendation.",
+      "eligibility": "Activate 2027 analyst role; highly selective, with analytical/case evidence essential.",
+      "stage": "full-time",
+      "builderKey": "consultant",
+      "planValue": "path-consulting"
+    },
+    {
+      "id": "msm-8",
+      "title": "Client Service / Operations Associate",
+      "codes": "[J22, J39]",
+      "hard": "Transaction process; customer records; issue management; service KPIs.",
+      "soft": "Empathy; accuracy; escalation judgment.",
+      "evidence": "Behavioral example resolving issue accurately and improving customer experience.",
+      "eligibility": "Fidelity entry-level roles offer training; some roles involve FINRA licensing or specific locations.",
+      "stage": "full-time",
+      "builderKey": "operations-role",
+      "planValue": "role-associate"
+    }
+  ]
+}
