@@ -1689,6 +1689,7 @@ nav { border-bottom-width: 2px; }
 
 <style id="mre-brand-refresh-2026">.mre-brand-logo{display:block;width:210px;height:auto;max-width:none;flex:0 0 auto;object-fit:contain}.nav-brand{gap:10px!important;align-items:center!important}.mre-brand-signoff{background:#faf9f6;text-align:center;padding:19px 20px;border-top:1px solid #e7e1d4}.mre-brand-signoff img{display:block;width:min(300px,80vw);max-width:100%;height:auto;margin:0 auto}@media(max-width:1000px){.mre-brand-logo{width:165px}.nav-brand{gap:7px!important;padding-right:10px!important;margin-right:10px!important}}@media(max-width:650px){.mre-brand-logo{width:135px}.nav-title{font-size:11px!important}.nav-title span{font-size:10px!important}.mre-brand-signoff{padding:14px}}</style>
 <link rel="stylesheet" href="assets/in-demand-skills.css">
+<link rel="stylesheet" href="assets/msm-evidence-lab.css">
 </head>
 <body>
 <!-- NAVIGATION -->
@@ -1725,6 +1726,7 @@ nav { border-bottom-width: 2px; }
 <div class="nav-item">
 <button class="nav-drop-toggle" type="button">Build Evidence <i aria-hidden="true" class="ti ti-chevron-down"></i></button>
 <div class="nav-dropdown">
+<a class="nav-link" href="#msm-evidence-lab">Work Sample Lab<span>Build a role-specific portfolio and coaching brief</span></a>
 <a class="nav-link" href="#mre-demand-skills">In-Demand Job Skills<span>Employer skills by target role and work sample</span></a><a class="nav-link" href="#skills">Skill Builder <span>Pick role family and priority skill</span></a><a class="nav-link" href="#linkedin-learning">Curated Skill Clusters on LinkedIn Learning <span>Top technical and power-skill courses</span></a>
 <a class="nav-link" href="#curriculum">Curriculum Evidence <span>Connect MSM coursework to proof</span></a>
 <a class="nav-link" href="#research">Resources <span>12Twenty, Handshake, Wake Network</span></a>
@@ -2974,6 +2976,90 @@ nav { border-bottom-width: 2px; }
   <div class="mre-demand-meta"><strong>Source and currency:</strong> WFUSB MRE, Entry-Level Roles &amp; Skills Intelligence, October 27, 2026. Eight illustrative coaching pathways per program, based on representative 2027 employer role examples, not a census of live openings. Skill signals are role-dependent; confirm current postings, eligibility, assessment requirements, and professional licensing with your career coach. Individual student skill choices remain in this browser view; no resume or personal data is uploaded by this feature. <a href="https://docs.google.com/document/d/1lJOsqR8vA87h49KnvtLWwyQbdhiqRd_2/edit" target="_blank" rel="noopener noreferrer">Research methodology</a>.</div>
  </div>
 </section>
+
+<section class="msm-lab" id="msm-evidence-lab" aria-labelledby="msmLabHeading">
+ <div id="msmEvidenceLab">
+  <div class="msm-lab-header">
+   <p class="msm-lab-kicker">MSM Career Readiness · Applied Management Portfolio</p>
+   <h2 id="msmLabHeading">Work Sample Lab: Turn Skills into Proof</h2>
+   <p>Choose an early-career pathway, complete a realistic business challenge, and prepare evidence you can discuss with your career coach and employers. You do not need prior managerial authority to demonstrate applied management readiness.</p>
+   <div class="msm-lab-stage"><span>1 · Choose your role</span><span>2 · Build a work sample</span><span>3 · Validate evidence</span><span>4 · Practice your story</span></div>
+  </div>
+  <div class="msm-lab-body">
+   <h3 class="msm-lab-section-title">1. Choose a target role and business challenge</h3>
+   <p class="msm-lab-subtitle">Each challenge is a fictional learning scenario matched to one of the eight role pathways in the MRE intelligence report. Work with a coach to tailor it to your real skills and target employers.</p>
+   <div class="msm-lab-form-row">
+    <div class="msm-lab-field"><label for="msmLabRole">Target role</label><select id="msmLabRole"><option>Loading MSM role profiles…</option></select></div>
+    <div class="msm-lab-field"><label for="msmLabScope">Source of your evidence</label><select id="msmLabScope"><option value="simulation">Illustrative simulation / practice</option><option value="course">Coursework or academic project</option><option value="practicum">Practicum or consulting project</option><option value="internship">Internship or work experience</option><option value="organization">Student organization or service</option></select></div>
+    <div class="msm-lab-field"><label for="msmLabTimeline">Preparation goal</label><select id="msmLabTimeline"><option value="14 days">Two-week work-sample sprint</option><option value="7 days">One-week focused sprint</option><option value="30 days">Thirty-day skill development</option></select></div>
+   </div>
+   <div class="msm-lab-grid">
+    <div class="msm-lab-panel highlight">
+     <div class="msm-lab-kicker-dark" id="msmLabSector">MSM · Practice scenario</div>
+     <h3 id="msmLabTitle">Role-linked challenge</h3>
+     <p id="msmLabProblem" class="msm-lab-context">Select a role to see your challenge.</p>
+     <h4>What you should be able to measure</h4>
+     <div class="msm-lab-tag-row" id="msmLabMetrics"></div>
+     <h4>Your proposed work sample</h4>
+     <p id="msmLabSample"></p>
+     <p class="msm-lab-smallprint">Scenario details and any sample figures are hypothetical. Never represent simulated outcomes as real employer achievements.</p>
+    </div>
+    <div class="msm-lab-panel">
+     <h3>2. Complete your portfolio sprint</h3>
+     <ol id="msmLabSteps" class="msm-lab-steps"></ol>
+     <h4>Relevant WFU resources</h4>
+     <p>Connect your MSM coursework and Graduate Consulting Project experience to a tangible deliverable. Use <a href="https://lil.wfu.edu/" target="_blank" rel="noopener noreferrer">WFU LinkedIn Learning</a> where additional technical development is useful.</p>
+     <div class="msm-lab-responsibility"><strong>Coach-guided development, not a mandatory employer assignment</strong><p>Choose an artifact appropriate for your target role. Recruiters may assess different skills; verify the actual job description and screening process.</p></div>
+    </div>
+   </div>
+   <div class="msm-lab-grid">
+    <div class="msm-lab-panel">
+     <h3>3. Evidence quality checklist</h3>
+     <p>Use this self-check to prepare for the MRE Coaching Excellence <strong>Certifier</strong> conversation. Checking a box does not independently verify your capability.</p>
+     <div id="msmLabChecklist"></div>
+     <div class="msm-lab-progress-row"><span id="msmLabProgressText">0 of 6 checks completed</span><span>Self-reported</span></div>
+     <div class="msm-lab-progress-track" role="progressbar" aria-label="Work sample preparation checks completed" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="msm-lab-progress-fill" id="msmLabProgressFill"></div></div>
+     <p class="msm-lab-smallprint">For real projects, document your own contribution, verified metrics, appropriate AI use and source permissions.</p>
+    </div>
+    <div class="msm-lab-panel">
+     <h3>4. Rehearse your employer-facing explanation</h3>
+     <h4>90-second interview walkthrough</h4>
+     <p id="msmLabPitch"></p>
+     <h4>Interviewer follow-up question</h4>
+     <p id="msmLabInterview"></p>
+     <h4>Illustrative résumé language</h4>
+     <p id="msmLabResume"></p>
+     <p class="msm-lab-smallprint">Do not copy the example résumé bullet as a claim unless you performed and can defend the stated work. Use accurate labels for simulations, academic projects, and team contributions.</p>
+    </div>
+   </div>
+   <div class="msm-lab-compose">
+    <h3 class="msm-lab-section-title">5. Make the challenge yours</h3>
+    <p class="msm-lab-examples">Add brief notes to produce a preparation brief for your coach. No student-entered information is sent to a server by this feature. Avoid confidential, identifiable, or restricted information.</p>
+    <div class="msm-lab-compose-grid">
+     <div class="msm-lab-field"><label for="msmLabArtifact">My artifact or experience</label><textarea id="msmLabArtifact" maxlength="650" placeholder="Example: An Excel dashboard from an MSM course using simulated customer-onboarding data."></textarea></div>
+     <div class="msm-lab-field"><label for="msmLabNotes">My business question and recommendation</label><textarea id="msmLabNotes" maxlength="650" placeholder="What problem am I trying to solve, and what action would I recommend?"></textarea></div>
+     <div class="msm-lab-field"><label for="msmLabOwnership">What I personally did</label><textarea id="msmLabOwnership" maxlength="650" placeholder="Describe your own analysis, decisions, stakeholder work or project contribution."></textarea></div>
+     <div class="msm-lab-field"><label for="msmLabValidation">How I validated the result</label><textarea id="msmLabValidation" maxlength="650" placeholder="What data definitions, checks, assumptions, approvals or AI limitations did I verify?"></textarea></div>
+     <div class="msm-lab-field"><label for="msmLabAction">Next 7–14-day action</label><textarea id="msmLabAction" maxlength="650" placeholder="Example: Build the KPI definitions tab, test formulas, and schedule a coach review."></textarea></div>
+    </div>
+    <div class="msm-lab-actions">
+     <button type="button" class="msm-lab-action primary" id="msmLabGenerate">Generate coaching brief</button>
+     <button type="button" class="msm-lab-action" id="msmLabDownload">Download editable TXT</button>
+     <button type="button" class="msm-lab-action" id="msmLabCopy">Copy preparation brief</button>
+     <a class="msm-lab-action" href="https://wfu.joinhandshake.com/" target="_blank" rel="noopener noreferrer">Meet with a career coach</a>
+     <a class="msm-lab-action" href="#mre-demand-skills" id="msmLabGoSkills">Compare role skills</a>
+    </div>
+    <p class="msm-lab-status" id="msmLabStatus" role="status" aria-live="polite"></p>
+    <div class="msm-lab-result" id="msmLabBrief" hidden><h3>My MSM work-sample coaching brief</h3><pre id="msmLabResult"></pre></div>
+   </div>
+  </div>
+  <div class="msm-lab-note">
+   <strong>Evidence standard:</strong> Employer expectations are drawn from the <a href="https://docs.google.com/document/d/1lJOsqR8vA87h49KnvtLWwyQbdhiqRd_2/edit" target="_blank" rel="noopener noreferrer">October 2026 MRE role-and-skill intelligence report</a>; the lab's structure follows the <a href="https://docs.google.com/document/d/1qGVSJWmYlKxsiBfUG6OWEq6APs4VchlB/edit" target="_blank" rel="noopener noreferrer">November 2026 MSM KPI dashboard and portfolio guide</a>. All scenarios are illustrative, not current vacancies or employer-mandated submissions. Do not enter private employer/customer data. Student entries remain in the open browser session unless the student chooses to copy or download them.
+  </div>
+ </div>
+</section>
+<div class="divider"></div>
+
 <div class="divider"></div>
 <div id="skills">
 <div class="section">
@@ -4790,5 +4876,6 @@ nav { border-bottom-width: 2px; }
 })();
 </script>
 <script src="assets/in-demand-skills.js" defer></script>
+<script src="assets/msm-evidence-lab.js" defer></script>
 </body>
 </html>
