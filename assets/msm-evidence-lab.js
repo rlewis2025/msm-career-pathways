@@ -13,6 +13,35 @@ var examples={
 "msm-7":{sector:"Consulting",problem:"A fictional regional services company must choose among three expansion opportunities with imperfect market data.",metrics:["Market potential","Contribution margin","Implementation risk"],sample:"Prepare a defendable market-sizing model, hypothesis tree, alternatives matrix, and five-slide client recommendation.",steps:["State the client decision and structure testable hypotheses.","Estimate a market using documented simulated assumptions.","Compare commercial upside and operational risks.","Recommend a phased test and explain sensitivities."],pitch:"Lead with a clear client recommendation, then defend one assumption and one alternative.",resume:"Structured a simulated market-entry case, built a transparent sizing model, and delivered a recommendation with risks and sensitivity analysis.",prompt:"Your market-size estimate looks optimistic. Which assumption would you stress-test first, and why?"},
 "msm-8":{sector:"Client operations",problem:"A fictional customer support team has repeat inquiries and slow issue escalations.",metrics:["First-contact resolution","Average resolution time","Repeat contact rate"],sample:"Design a service KPI scorecard, issue-escalation process map, and client-facing communication improvement brief.",steps:["Define service issues and the escalation decision points.","Measure simulated response and resolution performance.","Create a customer-impact and quality-control plan.","Recommend changes and show how service recovery will be monitored."],pitch:"Explain how you would resolve a recurring service issue while protecting accuracy and trust.",resume:"Analyzed a simulated client-service process, created a service KPI scorecard, and recommended an escalation workflow improvement.",prompt:"A client is upset about a repeated error. How would you communicate the response and prevent recurrence?"}
 };
+
+/* All values below are purpose-built fictional examples, not employer or student data. */
+var practiceKpis={
+ "msm-1":[["Onboarding cycle time","days",12,8,11,10,9,8,6],["CRM record completeness","percent",95,72,77,80,84,86,90],["Customer satisfaction","percent",85,70,74,76,79,81,83]],
+ "msm-2":[["Qualified lead rate","percent",32,18,20,23,25,27,29],["Lead-to-meeting conversion","percent",22,9,11,13,15,16,18],["Sales-cycle length","days",24,39,37,34,33,30,28]],
+ "msm-3":[["Training completion","percent",90,60,65,70,76,81,86],["Time-to-productivity","days",28,49,46,44,40,37,34],["New-hire experience response rate","percent",75,45,49,52,58,62,68]],
+ "msm-4":[["Milestones on time","percent",90,52,58,62,69,74,80],["Critical open risks","count",2,9,9,7,6,5,4],["Resolution cycle time","days",7,18,18,15,13,11,9]],
+ "msm-5":[["Cost per transaction","USD",18,28,27,25,24,23,21],["Service resolution time","hours",20,39,36,35,31,27,24],["Customer satisfaction","percent",88,71,74,77,79,82,85]],
+ "msm-6":[["Rework rate","percent",5,16,15,13,12,10,8],["Cost per case","USD",35,58,55,52,48,45,42],["Process adoption","percent",90,42,49,56,63,72,81]],
+ "msm-7":[["Market potential","USD millions",20,12,13,15,16,17,18],["Contribution margin","percent",25,14,15,16,19,20,22],["Implementation risk","score 1-10 lower is better",3,8,8,7,6,5,4]],
+ "msm-8":[["First-contact resolution","percent",80,50,53,57,63,68,73],["Average resolution time","hours",12,31,28,26,22,19,16],["Repeat contact rate","percent",12,30,28,25,22,19,15]]
+};
+function downloadPracticeData(){
+ var rows=[["month","metric","unit","value","illustrative_target","status","role","source_note"]];
+ var role=byId[selected],m=practiceKpis[selected]||practiceKpis["msm-5"];
+ var dates=["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
+ m.forEach(function(metric){
+   dates.forEach(function(month,i){
+     rows.push([month,metric[0],metric[1],metric[3+i],metric[2],"SIMULATED",role.title,"Practice-only hypothetical values; not real employer outcomes"]);
+   });
+ });
+ function q(s){return '"'+String(s==null?"":s).replace(/"/g,'""')+'"';}
+ var csv=rows.map(function(row){return row.map(q).join(",");}).join("\r\n");
+ var blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob);
+ var a=document.createElement("a");a.href=url;a.download="MSM_"+selected+"_SIMULATED_KPI_Practice.csv";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);
+ $("#msmLabStatus").textContent="Simulated practice data downloaded (18 observations). Review KPI definitions and targets before drawing conclusions.";
+}
+
 var catalogUrl="data/in-demand-skills.json",roles=[],byId={},selected="",done={},profile={notes:"",artifact:"",ownership:"",validation:"",action:""};
 var $=function(s,root){return(root||document).querySelector(s);};
 function escape(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -154,6 +183,7 @@ function init(){
  $("#msmLabChecklist").addEventListener("change",function(e){if(e.target.matches("[data-msm-check]")){done[selected+"-"+e.target.dataset.msmCheck]=e.target.checked;updateProgress();}});
  $("#msmLabGenerate").addEventListener("click",generate);
  $("#msmLabDownload").addEventListener("click",download);
+ $("#msmLabSampleData").addEventListener("click",downloadPracticeData);
  $("#msmLabCopy").addEventListener("click",copy);
  $("#msmLabPrint").addEventListener("click",function(){generate();window.print();});
  var jump=$("#msmLabGoSkills");if(jump)jump.addEventListener("click",function(){var sel=$("#mreDemandRole");if(sel&&byId[selected]){var stage=$("#mreDemandStage");if(stage&&stage.value!=="all"){stage.value="all";stage.dispatchEvent(new Event("change",{bubbles:true}));} sel.value=selected;sel.dispatchEvent(new Event("change",{bubbles:true}));}});
