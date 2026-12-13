@@ -1,0 +1,62 @@
+/* MSM second-round dashboard. Existing site styles remain intact. */
+body{font-size:16px}
+.msm-skip-link{position:fixed;z-index:99999;top:8px;left:8px;transform:translateY(-180%);background:#fff;color:#161616;padding:12px 18px;border:2px solid #72531f;border-radius:7px;font-weight:700}
+.msm-skip-link:focus{transform:none}
+#msm-main[tabindex]:focus{outline:none}
+#msm-main [hidden],.msm-v2-hidden{display:none!important}
+.msm-v2-ready #msm-main>.divider{display:none}
+#msm-main a:focus-visible,#msm-main button:focus-visible,#msm-main input:focus-visible,#msm-main select:focus-visible,#msm-main summary:focus-visible,#msm-main [tabindex="-1"]:focus-visible{outline:3px solid #76551e;outline-offset:3px}
+.msm-pilot-nav :focus-visible{outline:3px solid #f5d895;outline-offset:3px}
+#msm-main [id]{scroll-margin-top:100px}
+#top .hero-inner{display:block;max-width:1100px;padding-top:27px;padding-bottom:26px}
+#top .hero-title{font-size:clamp(31px,5vw,49px);line-height:1.12}
+#top .hero-subtitle{max-width:780px;margin-bottom:0}
+#msm-dashboard-v2{padding-top:24px}
+.msm-v2-search{background:white;border:1px solid #d9cfb8;border-radius:12px;padding:16px;margin-bottom:22px}
+.msm-v2-search label{font-weight:800;font-size:19px;color:#25221d}
+.msm-v2-search p{font-size:15px;margin:3px 0 9px}
+#msmQuickFind{font:inherit;font-size:16px;display:block;width:100%;min-height:46px;padding:10px 14px;border:1px solid #9e8b65;border-radius:8px;background:#fff;color:#171717}
+.msm-v2-results{display:grid;gap:4px;margin-top:8px}
+.msm-v2-results a{display:block;padding:10px 12px;text-decoration:none;color:#1a1a1a;border:1px solid #e3dbcc;border-radius:7px;min-height:44px}
+.msm-v2-results a:hover,.msm-v2-results a:focus-visible{background:#faf5e7}
+.msm-v2-results small{display:block;color:#555}
+.msm-v2-directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:13px 0 18px}
+.msm-v2-direction{display:flex;flex-direction:column;gap:9px;position:relative;min-width:0;color:#1c1c1c!important;text-decoration:none!important;background:#fff;border:1px solid #d9cfb8;border-top:4px solid #9b7d2e;border-radius:11px;padding:18px 36px 16px 17px;min-height:166px}
+.msm-v2-direction:hover,.msm-v2-hub-link:hover{border-color:#82612a;background:#fffaf0}
+.msm-v2-direction>i:first-child{font-size:26px;color:#76551e}
+.msm-v2-direction h3{font-size:18px;line-height:1.25;margin:5px 0}
+.msm-v2-direction p{font-size:15px;line-height:1.45;margin:0}
+.msm-v2-kicker{display:block;font-size:12px;color:#6c501d;font-weight:800}
+.msm-v2-arrow,.msm-v2-hub-arrow{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#72531f}
+.msm-v2-home-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.msm-v2-mini{background:white;border:1px solid #e1d7c3;border-radius:10px;padding:16px;min-width:0}
+.msm-v2-mini p{margin:6px 0 10px}
+.msm-v2-mini progress{display:block;width:100%;height:12px;accent-color:#8c6c34;margin:8px 0}
+.msm-v2-next{display:flex;flex-wrap:wrap;gap:0 14px}
+.msm-v2-recent{margin:8px 0 12px}
+.msm-v2-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.msm-v2-hub-link{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:84px;padding:13px 35px 13px 14px;background:white;border:1px solid #dfd4c1;border-radius:9px;color:#1a1a1a!important;text-decoration:none!important}
+.msm-v2-hub-link strong{font-size:17px;line-height:1.3}
+.msm-v2-hub-link>span:not(.msm-v2-hub-arrow){font-size:15px;color:#555;line-height:1.45;margin-top:3px}
+.msm-v2-view{min-height:55vh}
+.msm-v2-sequence,.msm-v2-path-preview{background:#faf8f2;border-left:4px solid #b39045;padding:13px 15px;border-radius:6px;margin:10px 0 16px}
+.msm-v2-path-preview h3{font-size:20px;margin:0 0 8px}
+.msm-v2-path-preview p{margin:5px 0 9px}
+.msm-v2-path-preview .pilot-secondary,.msm-v2-view .pilot-panel .pilot-secondary{margin-right:12px}
+.msm-v2-steps{padding-left:23px;margin:10px 0 16px;line-height:1.6}
+.msm-v2-steps li{margin-bottom:8px}
+#msm-main .section-desc,#msm-main .employer-why,#msm-main .job-desc{font-size:16px!important;line-height:1.55!important}
+#msm-main .filter-btn,#msm-main .tab-btn,#msm-main .pathway-map-btn,#msm-main .se-role-btn,#msm-main .sb-option,#msm-main .sb-role-btn,#msm-main .return-link,#msm-main .link-btn{min-height:44px}
+#msm-main .filter-bar,#msm-main .tabs{flex-wrap:wrap}
+#msm-main .pilot-table-wrap{overflow:auto;max-width:100%;overscroll-behavior-inline:contain}
+#msm-main .pilot-check-list>div{align-items:center}
+#msm-main .pilot-check-list .pilot-secondary{white-space:normal;text-align:right}
+#msm-main .pilot-check-list input{width:22px;height:22px}
+#msm-main .pilot-small{font-size:14px!important;line-height:1.45}
+#msm-main .section-title{color:#1a1a1a}
+#msm-main .msm-v2-pathway-detail{margin-top:10px}
+.msm-pilot-nav .nav-dropdown{max-height:calc(100vh - 88px);overflow-y:auto}
+.msm-pilot-nav .nav-links>.nav-link,.msm-pilot-nav .nav-drop-toggle{font-size:13px!important}
+@media(max-width:1150px){.msm-pilot-nav .nav-links.pilot-menu-open{max-height:calc(100dvh - 65px);overflow-y:auto}.msm-pilot-nav .nav-dropdown{max-height:none;overflow:visible}.pilot-mobile-menu,.pilot-coach-nav{min-height:44px!important}}
+@media(max-width:720px){#msm-main .section{padding-left:14px;padding-right:14px}.msm-v2-directions,.msm-v2-home-bottom,.msm-v2-hub-grid{grid-template-columns:1fr}.msm-v2-direction{min-height:0;flex-direction:row;align-items:center;padding:14px 33px 14px 13px;gap:12px}.msm-v2-direction>i:first-child{flex:none}.msm-v2-direction h3{font-size:17px}.msm-v2-search{padding:12px}.msm-v2-hub-link{min-height:72px}.pilot-panel{padding:14px!important}#msm-main .pilot-check-list>div{flex-wrap:wrap;gap:0;align-items:flex-start;padding-bottom:5px}#msm-main .pilot-check-list .pilot-secondary{padding-left:32px;text-align:left}.msm-v2-mini{padding:14px}#top .hero-inner{padding:22px 14px}#msm-main .pilot-coach{flex-direction:column;align-items:flex-start}.pilot-coach-nav{max-width:115px!important}.msm-pilot-nav .mre-brand-logo{max-width:125px!important}}
+@media(prefers-reduced-motion:reduce){html,#msm-main *{scroll-behavior:auto!important;transition:none!important}}
