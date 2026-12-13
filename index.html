@@ -1654,66 +1654,92 @@ nav { border-bottom-width: 2px; }
 <link rel="stylesheet" href="assets/in-demand-skills.css">
 <link rel="stylesheet" href="assets/msm-evidence-lab.css">
 <script defer src="wfusb-traffic.js"></script>
+<style id="msm-student-pilot-css">
+/* MSM student experience pilot: styles are additive and scoped. */
+:root{--pilot-gold:#967333;--pilot-ink:#1e1e1e;--pilot-cream:#faf8f2;--pilot-line:#e5dcca}
+html{scroll-padding-top:90px}
+.pilot-home{color:var(--pilot-ink)}
+.pilot-home h2{font-family:Inter,sans-serif;font-size:clamp(22px,3vw,29px);font-weight:700;line-height:1.22;margin:0 0 8px}
+.pilot-home h3{font-family:Inter,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 6px}
+.pilot-home p{font-size:16px;line-height:1.55;margin:0 0 12px}
+.pilot-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;color:#775722;margin-bottom:8px}
+.pilot-intro{max-width:740px;color:#514b43}
+.pilot-actions,.pilot-pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.pilot-action,.pilot-pillars article{min-width:0;background:#fff;border:1px solid var(--pilot-line);border-radius:12px;padding:22px;display:flex;flex-direction:column;align-items:flex-start}
+.pilot-action>i,.pilot-pillars article>i{font-size:29px;color:#876325;margin-bottom:9px}
+.pilot-action p{flex:1}
+.pilot-primary,.pilot-outline,.pilot-secondary{font:inherit;font-size:14px;font-weight:700;line-height:1.35;text-decoration:none!important;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:7px;padding:10px 13px;cursor:pointer;max-width:100%;white-space:normal}
+.pilot-primary{background:#222;border:1px solid #222;color:white!important}
+.pilot-primary:hover{background:#493b25}.pilot-primary:disabled{opacity:.5;cursor:not-allowed}
+.pilot-outline{background:#fff;color:#27231b;border:1px solid #c4ae7f}
+.pilot-secondary{color:#72531f!important;background:transparent;border:0;justify-content:flex-start;padding:8px 0;text-decoration:underline!important;text-underline-offset:3px}
+.pilot-coach{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--pilot-cream);border:1px solid #d6c39a;border-left:4px solid #b39045;padding:20px;border-radius:10px}
+.pilot-coach strong{font-size:18px}.pilot-coach p{margin:4px 0 0}
+.pilot-purpose{margin:32px 0 24px}.pilot-pillars{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pilot-pillars article{border-top:3px solid #b39045;padding:18px}.pilot-pillars article p{font-size:15px;flex:1}
+.pilot-panel{border:1px solid var(--pilot-line);background:#fff;border-radius:12px;padding:22px;margin:18px 0;scroll-margin-top:100px}
+.pilot-panel label{font-size:15px;font-weight:600;display:block;margin:8px 0 6px}
+.pilot-panel select{display:block;max-width:100%;width:min(100%,590px);font:inherit;font-size:16px;min-height:46px;border:1px solid #c9b991;border-radius:8px;background:white;padding:9px 12px;color:#1e1e1e;margin:0 0 12px}
+.pilot-advice{border-left:4px solid #b39045;background:var(--pilot-cream);padding:14px 16px;margin:10px 0 14px;border-radius:6px}
+.pilot-advice p{margin:4px 0}.pilot-advice strong{font-size:17px}.pilot-advice .pilot-secondary{margin-right:14px}
+.pilot-small{font-size:13px!important;color:#5e564a!important;margin-top:10px!important}
+.pilot-check-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.pilot-check-head>strong{font-size:22px;white-space:nowrap;color:#775722}
+#msmPilotProgress{width:100%;height:12px;accent-color:#8c6c34;margin-bottom:13px}
+.pilot-check-list>div{border-top:1px solid #eee7db;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pilot-check-list label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;margin:0}
+.pilot-check-list input{width:20px;height:20px;accent-color:#8c6c34;flex:0 0 auto}
+.pilot-check-list .pilot-secondary{flex-shrink:0;font-size:13px}
+.pilot-disclosure{border:1px solid var(--pilot-line);border-radius:9px;margin:9px 0;background:white}
+.pilot-disclosure summary{cursor:pointer;color:#2a251c;font-weight:700;font-size:16px;line-height:1.4;padding:13px 15px;min-height:44px}
+.pilot-disclosure summary span{font-size:12px;font-weight:500;color:#665f53;margin-left:7px;white-space:nowrap}
+.pilot-disclosure-content{padding:4px 15px 16px}
+.pilot-original-guide{margin-top:24px}.pilot-original-guide .section-header{margin-top:12px}
+.pilot-skill-category{padding:0!important;margin:0;align-self:start}
+#mre-employer-valued-skills .mre-demand-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#mre-employer-valued-skills .mre-demand-list,#mre-employer-valued-skills .mre-demand-note{font-size:15px!important;line-height:1.65}
+#mre-employer-valued-skills details:not(.pilot-skill-category){padding:0;margin:0}
+#first-90-days{scroll-margin-top:100px}
+.pilot-extra-detail{margin-top:12px}.pilot-extra-detail .pilot-disclosure-content{padding:4px 12px 12px}
+.pilot-extra-detail summary{font-size:14px}
+.pilot-table-wrap{max-width:100%;overflow-x:auto}
+.pilot-section-return{margin:12px 0 0}.pilot-section-return a{color:#775722;font-weight:700;font-size:14px;text-decoration:underline}
+.msm-pilot-nav .nav-inner{max-width:1450px;gap:8px;padding-left:18px;padding-right:18px}
+.msm-pilot-nav .nav-brand{flex-shrink:0;margin-right:4px;padding-right:12px!important}
+.msm-pilot-nav .mre-brand-logo{width:150px!important}
+.msm-pilot-nav .nav-title{min-width:58px}
+.msm-pilot-nav .nav-links{justify-content:flex-end;min-width:0;gap:1px}
+.msm-pilot-nav .nav-drop-toggle,.msm-pilot-nav .nav-links>.nav-link{padding:12px 8px!important;font-size:13px!important;min-height:44px;margin:0}
+.msm-pilot-nav .nav-dropdown a{padding:11px 12px!important;min-height:44px;font-size:14px!important;white-space:normal}
+.msm-pilot-nav .nav-item .nav-dropdown{opacity:0;visibility:hidden;transform:none}
+.msm-pilot-nav .nav-item.pilot-nav-open .nav-dropdown{opacity:1;visibility:visible;transform:none}
+.msm-pilot-nav .nav-item.pilot-nav-current>.nav-drop-toggle{color:#f5d895;border-bottom-color:#b39045}
+.pilot-coach-nav{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:#dbc28a;color:#18140d!important;padding:9px 12px;border-radius:6px;font-size:13px;font-weight:800;text-decoration:none;min-height:44px}
+.pilot-mobile-menu{display:none}
+.msm-pilot-nav :focus-visible,.pilot-home :focus-visible,.pilot-disclosure summary:focus-visible{outline:3px solid #b39045;outline-offset:3px}
+.section-desc{font-size:15px!important;line-height:1.55!important}
+.employer-why,.job-desc{font-size:15px!important;line-height:1.55!important}
+.hero-subtitle{font-size:16px!important;line-height:1.55!important}
+@media(max-width:1150px){.msm-pilot-nav .nav-inner{justify-content:space-between}.pilot-mobile-menu{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;background:transparent;color:#fff;border:1px solid #ad9366;border-radius:6px;padding:8px 10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.msm-pilot-nav .nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;background:#181818;max-height:72vh;overflow:auto;padding:8px 16px 16px;box-shadow:0 10px 20px #0004}.msm-pilot-nav .nav-links.pilot-menu-open{display:flex!important;flex-direction:column;align-items:stretch}.msm-pilot-nav .nav-item{display:block}.msm-pilot-nav .nav-drop-toggle{width:100%;justify-content:space-between;text-align:left}.msm-pilot-nav .nav-item .nav-dropdown{display:none;position:static;visibility:visible;opacity:1;min-width:0;box-shadow:none;background:#262626;border:0;border-left:2px solid #b39045;padding:5px 8px}.msm-pilot-nav .nav-item.pilot-nav-open .nav-dropdown{display:block}.msm-pilot-nav .nav-dropdown a{display:flex}}
+@media(max-width:720px){.pilot-actions,.pilot-pillars,#mre-employer-valued-skills .mre-demand-grid{grid-template-columns:1fr}.pilot-home{padding-left:16px!important;padding-right:16px!important}.pilot-action,.pilot-panel{padding:17px}.pilot-coach{align-items:flex-start;flex-direction:column}.pilot-check-list>div{gap:8px}.pilot-check-list label{font-size:14px}.msm-pilot-nav .nav-inner{gap:6px;padding:0 10px}.msm-pilot-nav .nav-brand{border:0;padding-right:0!important;margin:0;gap:4px!important}.msm-pilot-nav .nav-title{display:none}.msm-pilot-nav .mre-brand-logo{width:125px!important}.pilot-coach-nav{font-size:11px;max-width:120px;text-align:center;padding:6px}.pilot-mobile-menu{padding:7px;font-size:12px}.pilot-check-head{align-items:start}}
+@media(prefers-reduced-motion:reduce){.pilot-home *,.msm-pilot-nav *{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
 <!-- NAVIGATION -->
-<nav>
-<div class="nav-inner">
-<a class="nav-brand" href="#top">
+<nav class="msm-pilot-nav" aria-label="Career Pathways main navigation"><div class="nav-inner"><a class="nav-brand" href="#top">
 <img class="mre-brand-logo" src="assets/mre-logo-dark.png" width="300" height="43" alt="Wake Forest University School of Business | Market Readiness and Employment" decoding="async">
 <div class="nav-title">
         WFUSB MSM
         <span>Career Pathways</span>
 </div>
-</a>
-<div class="nav-links">
-<a class="nav-link" href="#pathway-explorer">Start Here</a>
-<div class="nav-item">
-<button class="nav-drop-toggle" type="button">Explore Fit <i aria-hidden="true" class="ti ti-chevron-down"></i></button>
-<div class="nav-dropdown">
-<a class="nav-link" href="#overview">Employment by Function<span>Outcome mix by function</span></a>
-<a class="nav-link" href="#pathways">Career Pathways <span>Explore common MSM outcomes</span></a>
-<a class="nav-link" href="#pathway-employers">Pathway Employers <span>See employers tied to pathways</span></a>
-</div>
-</div>
-<div class="nav-item">
-<button class="nav-drop-toggle" type="button">Research Targets <i aria-hidden="true" class="ti ti-chevron-down"></i></button>
-<div class="nav-dropdown">
-<a class="nav-link" href="#trends">Career Outcome Trends <span>Function and year-over-year patterns</span></a>
-<a class="nav-link" href="#industries">Industry Mix <span>Where MSM grads apply business skills</span></a>
-<a class="nav-link" href="#employers">Employer Detail Cards <span>Research proven MSM hiring employers</span></a>
-<a class="nav-link" href="#roles">Job Titles <span>Translate interests into search terms</span></a>
-<a class="nav-link" href="#timelines">Hiring Timelines <span>Calendar-year accepted outcomes</span></a>
-<a class="nav-link" href="#career-planning-calendar">Career Planning Calendar <span>Plan your search by hiring wave</span></a>
-</div>
-</div>
-<div class="nav-item">
-<button class="nav-drop-toggle" type="button">Build Evidence <i aria-hidden="true" class="ti ti-chevron-down"></i></button>
-<div class="nav-dropdown">
-<a class="nav-link" href="#msm-evidence-lab">Work Sample Lab<span>Build a role-specific portfolio and coaching brief</span></a>
-<a class="nav-link" href="#mre-demand-skills">In-Demand Job Skills<span>Employer skills by target role and work sample</span></a><a class="nav-link" href="#skills">Skill Builder <span>Pick role family and priority skill</span></a><a class="nav-link" href="#linkedin-learning">Curated Skill Clusters on LinkedIn Learning <span>Top technical and power-skill courses</span></a>
-<a class="nav-link" href="#curriculum">Curriculum Evidence <span>Connect MSM coursework to proof</span></a>
-<a class="nav-link" href="#research">Resources <span>12Twenty, Handshake, Wake Network</span></a>
-</div>
-</div>
-<div class="nav-item">
-<button class="nav-drop-toggle" type="button">Execute Search <i aria-hidden="true" class="ti ti-chevron-down"></i></button>
-<div class="nav-dropdown nav-dropdown-right">
-<a class="nav-link" href="#strategies">Job Search Plan <span>Customize target, skills, and evidence</span></a>
-<a class="nav-link" href="#story">Your Story <span>Build interview narrative</span></a>
-
-</div>
-</div>
-</div>
-</div>
-</nav>
+</a><button class="pilot-mobile-menu" id="msmPilotMenu" type="button" aria-expanded="false" aria-controls="msmPilotNavLinks"><i class="ti ti-menu-2" aria-hidden="true"></i> Menu</button><div class="nav-links" id="msmPilotNavLinks"><a class="nav-link" href="#pathway-explorer">Home</a><div class="nav-item"><button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls="msmPilotDrop0">Explore Careers <i aria-hidden="true" class="ti ti-chevron-down"></i></button><div id="msmPilotDrop0" class="nav-dropdown"><a class="nav-link" href="#pathways">Career Paths</a><a class="nav-link" href="#overview">Where Graduates Work</a><a class="nav-link" href="#trends">Career Outcomes &amp; Trends</a><a class="nav-link" href="#industries">Industries</a></div></div><div class="nav-item"><button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls="msmPilotDrop1">Find Employers &amp; Jobs <i aria-hidden="true" class="ti ti-chevron-down"></i></button><div id="msmPilotDrop1" class="nav-dropdown"><a class="nav-link" href="#pathway-employers">Employers by Career Path</a><a class="nav-link" href="#employers">Explore Employers</a><a class="nav-link" href="#roles">Job Titles</a><a class="nav-link" href="#timelines">Hiring Timelines</a><a class="nav-link" href="#career-planning-calendar">Career Planning Calendar</a><a class="nav-link" href="#research">Job Search Resources</a></div></div><div class="nav-item"><button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls="msmPilotDrop2">Build Your Skills <i aria-hidden="true" class="ti ti-chevron-down"></i></button><div id="msmPilotDrop2" class="nav-dropdown nav-dropdown-right"><a class="nav-link" href="#mre-demand-skills">In-Demand Job Skills</a><a class="nav-link" href="#msm-evidence-lab">Work Sample Lab</a><a class="nav-link" href="#skills">Skill Builder</a><a class="nav-link" href="#curriculum">How Your Courses Prepare You</a><a class="nav-link" href="#linkedin-learning">LinkedIn Learning Courses</a></div></div><div class="nav-item"><button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls="msmPilotDrop3">Prepare &amp; Apply <i aria-hidden="true" class="ti ti-chevron-down"></i></button><div id="msmPilotDrop3" class="nav-dropdown nav-dropdown-right"><a class="nav-link" href="#strategies">Job Search Plan</a><a class="nav-link" href="#story">Tell Your Career Story</a><a class="nav-link" href="#msm-readiness-checklist">My Readiness Checklist</a><a class="nav-link" href="#first-90-days">First 90 Days at Work</a></div></div></div><a class="pilot-coach-nav" href="https://wfu.joinhandshake.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="coach_link">Meet Your Career Coach</a></div></nav>
 <!-- HERO -->
 <div class="hero" id="top">
 <div class="hero-inner">
 <div>
 <p class="hero-eyebrow">Master of Science in Management · STEM-Certified · Career Pathway Guide</p>
 <h1 class="hero-title">MSM Career <em>Pathways</em></h1>
-<p class="hero-subtitle">Use this site as your MSM career exploration and job-search planning guide, not a one-time "pick a path and be done" assignment. The pathways highlighted here reflect common MSM outcomes in the WFUSB data, so use them to learn what roles exist, compare options, build questions for your Career Coach, and move gradually from broad exploration to more targeted applications. Your coach may also use this same site with you in 1:1 appointments, workshops, and classes so your target roles, skills, evidence, and search plan stay aligned.</p>
+<p class="hero-subtitle">Explore your options. Build employer-valued skills. Prepare to land a role and succeed at work. Start with what you need today, then return as your goals evolve.</p>
 </div>
 <div class="hero-stats">
 <div class="hero-stat">
@@ -1731,8 +1757,16 @@ nav { border-bottom-width: 2px; }
 </div>
 </div>
 </div>
-<div id="pathway-explorer">
-<div class="section pathway-starter start-map-section">
+<div id="pathway-explorer"><section id="msm-student-pilot" class="section pilot-home" aria-labelledby="msmPilotHeading">
+<div class="pilot-eyebrow">MSM CAREER PATHWAYS · YOUR CAREER STARTS HERE</div>
+<h2 id="msmPilotHeading">What would you like to accomplish today?</h2><p class="pilot-intro">Choose a starting point. You do not need to work through every resource in order.</p>
+<div class="pilot-actions"><article class="pilot-action"><i class="ti ti-compass" aria-hidden="true"></i><h3>Explore Careers</h3><p>Discover career options that match your interests.</p><a class="pilot-primary" href="#pathways">Explore career paths →</a><a class="pilot-secondary" href="#overview">Where graduates work</a></article><article class="pilot-action"><i class="ti ti-search" aria-hidden="true"></i><h3>Find Employers &amp; Jobs</h3><p>Find organizations, job titles and recruiting resources.</p><a class="pilot-primary" href="#employers">Explore employers →</a><a class="pilot-secondary" href="#roles">Find job titles</a></article><article class="pilot-action"><i class="ti ti-school" aria-hidden="true"></i><h3>Build Your Skills</h3><p>Learn what employers value and practice real-world tasks.</p><a class="pilot-primary" href="#mre-demand-skills">See in-demand skills →</a><a class="pilot-secondary" href="#msm-evidence-lab">Practice a work sample</a></article><article class="pilot-action"><i class="ti ti-target-arrow" aria-hidden="true"></i><h3>Prepare &amp; Apply</h3><p>Turn your skills into a focused job search and interview story.</p><a class="pilot-primary" href="#strategies">Build your job search plan →</a><a class="pilot-secondary" href="#story">Tell your career story</a></article></div>
+<div class="pilot-coach"><div><strong>Not sure where to start?</strong><p>Bring your questions, options or work samples to your MRE Career Coach.</p></div><a class="pilot-primary" href="https://wfu.joinhandshake.com/" target="_blank" rel="noopener noreferrer">Meet Your Career Coach →</a></div>
+<section class="pilot-purpose" aria-labelledby="msmPilotPurpose"><div class="pilot-eyebrow">HOW THIS SITE SUPPORTS YOU</div><h2 id="msmPilotPurpose">Three complementary strategic directions</h2><div class="pilot-pillars"><article><i class="ti ti-compass" aria-hidden="true"></i><h3>Career Navigator</h3><p>Understand your options and make informed career decisions.</p><a class="pilot-secondary" href="#pathways">Explore careers →</a></article><article><i class="ti ti-school" aria-hidden="true"></i><h3>Readiness Accelerator</h3><p>Develop, apply and demonstrate employer-valued skills.</p><a class="pilot-secondary" href="#mre-demand-skills">Build skills →</a></article><article><i class="ti ti-target-arrow" aria-hidden="true"></i><h3>Career Execution Platform</h3><p>Turn preparation into focused recruiting activity and workplace performance.</p><a class="pilot-secondary" href="#strategies">Prepare and apply →</a></article></div></section>
+<section class="pilot-panel" aria-labelledby="msmStageHeading"><h2 id="msmStageHeading">Where are you in your career journey?</h2><p>Choose your current stage for a suggested next step. All resources remain available.</p><label for="msmPilotStage">My career stage</label><select id="msmPilotStage"><option value="explore">Exploring my options</option><option value="skills">Building skills and experience</option><option value="internship">Preparing for internship recruiting</option><option value="recruit">Preparing for full-time recruiting</option><option value="offer">I have accepted an offer</option></select><div id="msmPilotStageAdvice" class="pilot-advice" aria-live="polite"><strong>Start with career paths.</strong><p>Compare two options and bring your questions to a coaching appointment.</p><a class="pilot-secondary" href="#pathways">Explore careers →</a></div></section>
+<section class="pilot-panel" aria-labelledby="msmRoleHeading"><h2 id="msmRoleHeading">Build your plan around a target role</h2><p>Optional: select a sourced early-career role example to preview skills and carry your choice across related tools. Explore other careers using the complete pathway and job-title sections.</p><label for="msmPilotRole">Target role example</label><select id="msmPilotRole"><option value="">Choose a role, or explore first</option><option value="msm-1">Business Operations Intern</option><option value="msm-2">Sales / Commercial Strategy Intern</option><option value="msm-3">HR / People Operations Intern</option><option value="msm-4">Project / Transformation Intern</option><option value="msm-5">Business / Commercial Rotational Associate</option><option value="msm-6">Management / Operations Development Associate</option><option value="msm-7">Consulting Business Analyst (selective)</option><option value="msm-8">Client Service / Operations Associate</option></select><div id="msmPilotRolePreview" class="pilot-advice" aria-live="polite" hidden></div><button type="button" class="pilot-primary" id="msmPilotApplyRole" disabled>Use this role across my tools</button><p class="pilot-small">Applies the closest matching role to In-Demand Job Skills, Work Sample Lab, Skill Builder and Job Search Plan. Switching a role can reset role-specific practice drafts; you will be warned before changes to an existing draft.</p><p id="msmPilotRoleStatus" role="status" class="pilot-small"></p></section>
+<section class="pilot-panel" id="msm-readiness-checklist" aria-labelledby="msmChecklistHeading"><div class="pilot-check-head"><div><h2 id="msmChecklistHeading">My Career Readiness Checklist</h2><p>Keep track of preparation activities. Completion is not independently verified readiness.</p></div><strong id="msmPilotProgressText" aria-live="polite">0 / 10</strong></div><progress id="msmPilotProgress" max="10" value="0" aria-label="Career preparation activities completed"></progress><div class="pilot-check-list"><div><label><input type="checkbox" data-pilot-check="0"> <span>Identify one or two career paths to explore</span></label><a class="pilot-secondary" href="#pathways">Open →</a></div><div><label><input type="checkbox" data-pilot-check="1"> <span>Identify relevant job titles</span></label><a class="pilot-secondary" href="#roles">Open →</a></div><div><label><input type="checkbox" data-pilot-check="2"> <span>Build a targeted employer list</span></label><a class="pilot-secondary" href="#employers">Open →</a></div><div><label><input type="checkbox" data-pilot-check="3"> <span>Identify priority skill gaps</span></label><a class="pilot-secondary" href="#mre-demand-skills">Open →</a></div><div><label><input type="checkbox" data-pilot-check="4"> <span>Complete a role-relevant work sample</span></label><a class="pilot-secondary" href="#msm-evidence-lab">Open →</a></div><div><label><input type="checkbox" data-pilot-check="5"> <span>Update my resume with applied skills</span></label><a class="pilot-secondary" href="#story">Open →</a></div><div><label><input type="checkbox" data-pilot-check="6"> <span>Prepare and practice my interview stories</span></label><a class="pilot-secondary" href="#story">Open →</a></div><div><label><input type="checkbox" data-pilot-check="7"> <span>Update my LinkedIn profile</span></label><a class="pilot-secondary" href="#story">Open →</a></div><div><label><input type="checkbox" data-pilot-check="8"> <span>Review my job search plan with my career coach</span></label><a class="pilot-secondary" href="#strategies">Open →</a></div><div><label><input type="checkbox" data-pilot-check="9"> <span>Create my first 90-day success plan</span></label><a class="pilot-secondary" href="#first-90-days">Open →</a></div></div><p class="pilot-small">Your checklist is saved only in this browser, when local storage is available. No notes or personal information are submitted. Use your coach and the 4C Certifier to verify actual skill proficiency.</p><button type="button" class="pilot-outline" id="msmPilotReset">Reset checklist</button></section>
+<details class="pilot-disclosure pilot-original-guide" id="msm-full-navigation-guide"><summary>See the full six-step navigation guide and coaching preparation checklist</summary><div class="pilot-disclosure-content">
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-route"></i></div>
 <div>
@@ -1816,8 +1850,8 @@ nav { border-bottom-width: 2px; }
 </div>
 </div>
 <div class="tip-box exploration-coach-callout"><i aria-hidden="true" class="ti ti-message-question"></i><span><strong>Did this create more questions than answers?</strong> That is the point of Start Here. Use the map to identify what you need to learn next, then meet with your <a href="https://wfu.joinhandshake.com/" rel="noopener" style="color:var(--gold-dark);font-weight:700;text-decoration:underline;" target="_blank">Career Coach</a> to turn questions into a search strategy.</span></div>
-</div>
-</div>
+</div></details>
+</section></div>
 <div class="divider"></div>
 <!-- FUNCTION OVERVIEW -->
 <div id="overview">
@@ -1825,7 +1859,7 @@ nav { border-bottom-width: 2px; }
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-chart-pie"></i></div>
 <div>
-<div class="section-title">Employment by Function</div>
+<div class="section-title">Where Graduates Work</div>
 <div class="section-desc">Functional areas of the jobs MSM graduates accepted (2019–2025), using Outcomes Data. Use this data to see where prior MSM students have landed and to generate questions about fit; the largest categories are starting points for exploration, not limits on your search.</div>
 </div>
 </div>
@@ -1842,7 +1876,7 @@ nav { border-bottom-width: 2px; }
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-road"></i></div>
 <div>
-<div class="section-title">Career pathway profiles</div>
+<div class="section-title">Explore Career Paths</div>
 <div class="section-desc">Explore these highlighted MSM pathways as starting points for learning and comparison. They are based on common historical outcomes, but they are not a fixed menu of only eight acceptable choices. Remember, you will want to compare this outcomes data with current market insights. What was popular 3 years ago may have shifted this cycle.</div>
 </div>
 </div><div aria-label="Pathways section menu" class="section-subnav"><a href="#pathway-cards"><i aria-hidden="true" class="ti ti-layout-cards"></i> Pathway cards</a><a href="#pathway-employers"><i aria-hidden="true" class="ti ti-building-community"></i> Pathway employers</a><a href="#employers"><i aria-hidden="true" class="ti ti-id-badge-2"></i> Employer detail cards</a><a href="#roles"><i aria-hidden="true" class="ti ti-briefcase"></i> Job titles</a></div>
@@ -2005,7 +2039,7 @@ nav { border-bottom-width: 2px; }
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-sitemap"></i></div>
 <div>
-<div class="section-title">Pathway employers</div>
+<div class="section-title">Employers by Career Path</div>
 <div class="section-desc">Choose a pathway below to preview employers connected to common MSM outcomes. This is designed for exploration: compare several employer groups, then narrow to a primary and adjacent search direction with support from your Career Coach, alumni conversations, and current postings.</div>
 </div>
 </div>
@@ -2033,7 +2067,7 @@ nav { border-bottom-width: 2px; }
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-trending-up"></i></div>
 <div>
-<div class="section-title">Career Outcome Trends</div>
+<div class="section-title">Career Outcomes &amp; Trends</div>
 <div class="section-desc">Year-by-year breakdown of the functions MSM graduates were hired into, updated with the attached FDS Historical function extract. 294 graduate outcomes total for 2019–2025.</div>
 </div>
 </div><div class="return-link-row"><a class="return-link js-return-link" data-default-href="#pathways" href="#pathways"><i aria-hidden="true" class="ti ti-arrow-left"></i> Return to Pathways</a><a class="return-link" href="#pathways"><i aria-hidden="true" class="ti ti-road"></i> Pathways home</a></div>
@@ -2342,7 +2376,7 @@ nav { border-bottom-width: 2px; }
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-building"></i></div>
 <div>
-<div class="section-title">Employers that hire MSM students</div>
+<div class="section-title">Explore Employers</div>
 <div class="section-desc">Employer detail cards show the employers, total MSM hire counts, relevant pathways, and role evidence. Use the return link above to go back to the pathway context after reviewing employer cards.</div>
 </div>
 </div><div class="data-source-note"><strong>Verified outcomes data. </strong>Data source: PowerBI data → FDS Historical Job Titles and Employers → MSM Employers and MSM Job Titles, 2018–2025.</div><div class="return-link-row"><a class="return-link js-return-link" data-default-href="#pathway-employers" href="#pathway-employers"><i aria-hidden="true" class="ti ti-arrow-left"></i> Return to Pathway Employers</a><a class="return-link" href="#pathways"><i aria-hidden="true" class="ti ti-road"></i> Pathways home</a></div>
@@ -2595,7 +2629,7 @@ nav { border-bottom-width: 2px; }
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-briefcase"></i></div>
 <div>
-<div class="section-title">Job titles to explore</div>
+<div class="section-title">Job Titles to Search</div>
 <div class="section-desc">The roles MSM graduates have actually been hired into, grouped by function. Use the tabs to filter to your target function, and search broadly using these titles when applying.</div>
 </div>
 </div><div class="data-source-note"><strong>Verified outcomes data. </strong>Data source: PowerBI data → FDS Historical Job Titles and Employers → MSM Employers and MSM Job Titles, 2018–2025.</div><div class="mre-demand-compact"><p><strong>Next: translate job titles into proof.</strong> Compare current role-family skill signals with an employer-facing work sample.</p><a href="#mre-demand-skills">View In-Demand Job Skills →</a></div>
@@ -2846,7 +2880,7 @@ nav { border-bottom-width: 2px; }
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-search"></i></div>
 <div>
-<div class="section-title">Career research tools</div>
+<div class="section-title">Job Search Resources</div>
 <div class="section-desc">Use these tools to research job titles, uncover alternative titles you might not have considered, and benchmark salaries — so your search targets are informed, not guesswork.</div>
 </div>
 </div><div class="return-link-row"><a class="return-link js-return-link" data-default-href="#pathways" href="#pathways"><i aria-hidden="true" class="ti ti-arrow-left"></i> Return to Pathways</a><a class="return-link" href="#pathways"><i aria-hidden="true" class="ti ti-road"></i> Pathways home</a></div>
@@ -2929,6 +2963,20 @@ nav { border-bottom-width: 2px; }
    <h2 id="mreDemandHeading">In-Demand Job Skills</h2>
    <p>Explore representative employer expectations for entry-level roles, choose a priority skill, and turn your learning into work samples and interview-ready evidence.</p>
   </div>
+<!-- MSM pilot: direct HTML for reliable rendering; existing module skips duplicate -->
+<div id="mre-employer-valued-skills" role="region" aria-labelledby="mreEmployerSkillsHeading" class="mre-demand-body" style="border-bottom:1px solid #e5dccb;background:#fffdf8;scroll-margin-top:110px">
+<div class="mre-demand-role-line"><div><h3 id="mreEmployerSkillsHeading">Employer-Valued Skills by Category</h3><p class="mre-demand-ref">Master of Science in Management | Develop these skills while at WFUSB</p></div><span class="mre-demand-badge">Program priorities</span></div>
+<p class="mre-demand-note"><strong>Move from knowing a skill to demonstrating it.</strong> Build foundational and professional capabilities through your WFUSB experiences, then select pathway-specific and emerging skills for your target roles. Each example below is a suggested practice task, not a claim about your experience.</p>
+<div class="mre-demand-grid"><details class="mre-demand-card pilot-disclosure pilot-skill-category" data-pilot-skill-category="foundational" open><summary>Foundational Skills <span>6 skills</span></summary><div class="pilot-disclosure-content"><p class="mre-demand-note">Develop core technical and functional capabilities.</p><ul class="mre-demand-list"><li><strong>Excel / spreadsheets:</strong> Build a workbook with traceable calculations and checks.</li><li><strong>KPI / performance metrics:</strong> Define a meaningful KPI, calculate it and interpret trends.</li><li><strong>Process improvement / workflow design:</strong> Map a workflow, identify bottlenecks and propose improvements.</li><li><strong>Project planning / delivery:</strong> Define milestones, owners, dependencies and deliverables.</li><li><strong>Business analysis / commercial judgment:</strong> Compare options using customer, cost and operational evidence.</li><li><strong>Decision support / recommendations:</strong> Present a defensible recommendation with trade-offs.</li></ul></div></details><details class="mre-demand-card pilot-disclosure pilot-skill-category" data-pilot-skill-category="professional"><summary>Professional Skills <span>3 skills</span></summary><div class="pilot-disclosure-content"><p class="mre-demand-note">Practice these capabilities alongside technical skills.</p><ul class="mre-demand-list"><li><strong>Presentations / executive communication:</strong> Translate findings into a concise executive recommendation.</li><li><strong>Teamwork / cross-functional collaboration:</strong> Coordinate workstreams and demonstrate your contribution.</li><li><strong>Client / stakeholder relationships:</strong> Clarify needs, agree on expectations and follow through.</li></ul></div></details><details class="mre-demand-card pilot-disclosure pilot-skill-category" data-pilot-skill-category="pathway-specific"><summary>Pathway-specific Skills <span>3 skills</span></summary><div class="pilot-disclosure-content"><p class="mre-demand-note">Choose the skills aligned with your target role.</p><ul class="mre-demand-list"><li><strong>People operations / workforce analytics:</strong> Analyze workforce measures and recommend an action.</li><li><strong>CRM / client records:</strong> Maintain accurate client records and identify follow-up priorities.</li><li><strong>Change management / implementation:</strong> Map affected stakeholders, plan adoption and monitor progress.</li></ul></div></details><details class="mre-demand-card pilot-disclosure pilot-skill-category" data-pilot-skill-category="emerging"><summary>Emerging Skills <span>3 skills</span></summary><div class="pilot-disclosure-content"><p class="mre-demand-note">Build role-relevant capabilities with responsible use and verification.</p><ul class="mre-demand-list"><li><strong>AI tools / applied AI:</strong> Use approved AI tools, verify outputs and explain your reasoning.</li><li><strong>Automation / workflow efficiency:</strong> Improve a repeatable workflow and validate accuracy.</li><li><strong>Data visualization / BI:</strong> Build a dashboard with clear, decision-relevant metrics.</li></ul></div></details></div>
+<div class="mre-demand-proof"><strong>Recommended MSM applied work sample</strong><p>Create a management consulting brief: map a business workflow, calculate performance metrics, evaluate improvement options and present an implementation plan.</p></div>
+<div class="mre-demand-role-line" style="margin-top:22px"><h3>Show the skills in every stage of your career journey</h3></div>
+<p class="mre-demand-note">Keep an evidence record: the business problem, your individual action, methods, quality checks and actual result or recommendation. Practice explaining it without relying on AI.</p>
+<div class="mre-demand-grid"><details class="mre-demand-card pilot-disclosure"><summary>Before and during recruiting</summary><div class="pilot-disclosure-content"><p class="mre-demand-note">Translate learning into evidence employers can recognize.</p><ul class="mre-demand-list"><li><strong>Resume:</strong> Write action + skill or method + business purpose + verified result. Illustrative example (adapt only if true): Mapped a service workflow, analyzed performance indicators and presented a prioritized improvement plan. Add real measures only when supported.</li><li><strong>Interviews:</strong> Prepare a STAR story. Explain how you diagnosed a business problem, prioritized alternatives and built stakeholder alignment; defend your judgment independently of AI.</li><li><strong>Networking:</strong> Ask management and consulting alumni which KPIs, project deliverables and stakeholder skills early-career hires own. Describe a relevant work sample and request advice.</li></ul></div></details><details class="mre-demand-card pilot-disclosure"><summary>While building experience at WFUSB</summary><div class="pilot-disclosure-content"><p class="mre-demand-note">Create credible evidence and make it visible.</p><ul class="mre-demand-list"><li><strong>Projects / portfolios:</strong> Create a KPI dashboard, process map, project plan and one-page management recommendation. Show your individual role, checks and decision; label simulations.</li><li><strong>Internships, practicums &amp; experiential learning:</strong> Use a course project, GCPI practicum, internship or experiential activity to diagnose a business problem, develop an implementation plan and document your contribution. Seek feedback and record learning.</li><li><strong>LinkedIn:</strong> Name skills you can substantiate in Skills and Experience; describe the business problem and your contribution. Feature a permitted, sanitized work sample; protect confidential information.</li></ul></div></details></div>
+<div id="first-90-days" class="mre-demand-card" style="margin-top:14px;border-left:4px solid #b39045"><h4>Your first 90 days as an early-career hire</h4><p class="mre-demand-note">Align expectations with your manager and use employer-approved tools and data.</p><ul class="mre-demand-list"><li><strong>Days 1–30 – Learn and align:</strong> Learn business priorities, team processes, KPIs, stakeholder expectations and approved tools.</li><li><strong>Days 31–60 – Apply and deliver:</strong> Own a defined analysis or project workstream, track progress and communicate risks and updates.</li><li><strong>Days 61–90 – Demonstrate impact:</strong> Deliver a decision-ready improvement proposal or project outcome, explain trade-offs and obtain stakeholder feedback.</li></ul></div>
+<div class="mre-demand-proof"><strong>Next step: build, demonstrate, verify</strong><p>Choose one foundational or professional skill and one role-relevant skill. Create a work sample, gather feedback and ask your MRE career coach to use the 4C Certifier to help verify that you can perform and explain the skill. Never invent results or disclose confidential information.</p></div>
+<div class="mre-demand-actions"><a class="mre-demand-button primary" href="#skills">Open Skill Builder</a><a class="mre-demand-button" href="#curriculum">Explore curriculum evidence</a><a class="mre-demand-button" href="#linkedin-learning">Explore LinkedIn Learning</a></div>
+<p class="mre-demand-micro">Source: WFUSB MRE Fall 2026 Student Resume Evidence &amp; Market Readiness analysis, program-level Employer-valued skills by category. Development priorities are based on representative employer and role intelligence, not universal job requirements or a ranking. Tailor them with the role-specific explorer below.</p></div>
+
   <div class="mre-demand-body">
    <div class="mre-demand-toolbar">
     <div class="mre-demand-field"><label for="mreDemandStage">Opportunity type</label><select id="mreDemandStage"><option value="all">All role examples</option><option value="internship">Internship examples</option><option value="full-time">Full-time / early-career examples</option></select></div>
@@ -2945,7 +2993,7 @@ nav { border-bottom-width: 2px; }
  <div id="msmEvidenceLab">
   <div class="msm-lab-header">
    <p class="msm-lab-kicker">MSM Career Readiness · Applied Management Portfolio</p>
-   <h2 id="msmLabHeading">Work Sample Lab: Turn Skills into Proof</h2>
+   <h2 id="msmLabHeading">Work Sample Lab: Practice Real-World Job Tasks</h2>
    <p>Choose an early-career pathway, complete a realistic business challenge, and prepare evidence you can discuss with your career coach and employers. You do not need prior managerial authority to demonstrate applied management readiness.</p>
    <div class="msm-lab-stage"><span>1 · Choose your role</span><span>2 · Build a work sample</span><span>3 · Validate evidence</span><span>4 · Practice your story</span></div>
   </div>
@@ -3031,7 +3079,7 @@ nav { border-bottom-width: 2px; }
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-tool"></i></div>
 <div>
-<div class="section-title">Skill builder</div>
+<div class="section-title">Skill Builder</div>
 <div class="section-desc">Pick a role you are considering, choose a skill employers want, then connect that skill directly to the academic program, Graduate Consulting Projects, and coursework evidence you can use in your search. You can return here multiple times as your interests change.</div>
 </div>
 </div><div class="return-link-row"><a class="return-link js-return-link" data-default-href="#roles" href="#roles"><i aria-hidden="true" class="ti ti-arrow-left"></i> Return to Job Titles</a><a class="return-link" href="#pathways"><i aria-hidden="true" class="ti ti-road"></i> Pathways home</a></div>
@@ -3093,7 +3141,7 @@ nav { border-bottom-width: 2px; }
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-books"></i></div>
 <div>
-<div class="section-title">Step 3 · Connect to curriculum evidence</div>
+<div class="section-title">How Your Courses Prepare You</div>
 <div class="section-desc">Leverage the Academic Program to Build Skills</div>
 </div>
 </div>
@@ -3301,7 +3349,7 @@ nav { border-bottom-width: 2px; }
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-calendar-stats"></i></div>
 <div>
-<div class="section-title">Historical MSM Hiring Timelines</div>
+<div class="section-title">Hiring Timelines</div>
 <div class="section-desc">Use the updated MSM accepted-outcome timing file to plan when to intensify applications, networking, interview prep, and Career Coach check-ins.</div>
 </div>
 </div>
@@ -3529,7 +3577,7 @@ nav { border-bottom-width: 2px; }
 <div class="section-header">
 <div class="section-icon"><i aria-hidden="true" class="ti ti-sparkles"></i></div>
 <div>
-<div class="section-title">Build your unique story</div>
+<div class="section-title">Tell Your Career Story</div>
 <div class="section-desc">Tell us your pre-MSM functional background and the role you're targeting. We'll generate customized talking points for your search.</div>
 </div>
 </div><div class="return-link-row"><a class="return-link js-return-link" data-default-href="#pathways" href="#pathways"><i aria-hidden="true" class="ti ti-arrow-left"></i> Return to Pathways</a><a class="return-link" href="#pathways"><i aria-hidden="true" class="ti ti-road"></i> Pathways home</a></div>
@@ -3690,7 +3738,7 @@ nav { border-bottom-width: 2px; }
     <div class="ll-intro-grid">
       <div class="ll-intro-copy">
         <div class="ll-kicker">WFUSB MSM Career Pathways · Skill Builder</div>
-        <h2 id="linkedin-learning-heading">Curated Skill Clusters on LinkedIn Learning</h2>
+        <h2 id="linkedin-learning-heading">Recommended LinkedIn Learning Courses</h2>
         <p class="ll-intro-summary">Build targeted skills for entry-level consulting, analyst, project, operations, and client-facing roles.</p>
         <p class="ll-fit-note"><strong>How these resources fit:</strong> Complement and reinforce skills developed through the academic program while building additional capabilities for specific job titles and functional roles.</p>
         <div class="ll-role-label">Relevant entry-level roles</div>
@@ -4842,5 +4890,65 @@ nav { border-bottom-width: 2px; }
 </script>
 <script src="assets/in-demand-skills.js" defer></script>
 <script src="assets/msm-evidence-lab.js" defer></script>
+<script id="msm-student-pilot-js">
+(function(){
+"use strict";
+var roles=[{"id":"msm-1","title":"Business Operations Intern","stage":"internship","planValue":"path-operations","builderKey":"operations-role","skills":"Excel; KPI reporting; operational process mapping; PowerPoint."},{"id":"msm-2","title":"Sales / Commercial Strategy Intern","stage":"internship","planValue":"path-marketing","builderKey":"account-manager","skills":"CRM; account research; pipeline metrics; lead qualification."},{"id":"msm-3","title":"HR / People Operations Intern","stage":"internship","planValue":"path-hr","builderKey":"hr-bp","skills":"Workforce metrics; Excel; research; people-process documentation."},{"id":"msm-4","title":"Project / Transformation Intern","stage":"internship","planValue":"path-operations","builderKey":"operations-role","skills":"PM trackers; milestone/dependency management; Excel; issue logs."},{"id":"msm-5","title":"Business / Commercial Rotational Associate","stage":"full-time","planValue":"path-general-management","builderKey":"strategy","skills":"Excel; commercial analysis; project planning; financial literacy."},{"id":"msm-6","title":"Management / Operations Development Associate","stage":"full-time","planValue":"path-operations","builderKey":"operations-role","skills":"Process improvement; Power BI/Excel; strategic analysis; AI-assisted efficiency."},{"id":"msm-7","title":"Consulting Business Analyst (selective)","stage":"full-time","planValue":"path-consulting","builderKey":"consultant","skills":"Market sizing; Excel models; interviews; industry research; slides."},{"id":"msm-8","title":"Client Service / Operations Associate","stage":"full-time","planValue":"role-associate","builderKey":"operations-role","skills":"Transaction process; customer records; issue management; service KPIs."}];
+var stageAdvice={
+explore:["Start with career paths.","Compare two options, look at historical outcomes and bring questions to your coach.","pathways","Explore careers"],
+skills:["Develop a skill and create evidence.","Choose a foundational or professional skill, practice it in a project and collect feedback.","mre-demand-skills","Build your skills"],
+internship:["Prepare for internship recruiting.","Research job titles and employers; connect one work sample to your resume.","roles","Find job titles"],
+recruit:["Build your full-time search plan.","Choose target roles, research employers, prepare interview stories and review your search with your coach.","strategies","Build your job search plan"],
+offer:["Get ready for your first 90 days.","Align expectations with your manager, apply your skills, seek feedback and demonstrate impact.","first-90-days","Plan your first 90 days"]};
+var $=function(id){return document.getElementById(id);};
+function track(action,component){if(typeof window.gtag==="function")window.gtag("event","wfusb_pilot_action",{wfusb_site_id:"msm-career-pathways",wfusb_site_name:"MSM Career Pathways",wfusb_component:component,wfusb_action:action});}
+function safeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function safeSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
+function hasOption(s,val){return !!s&&Array.from(s.options).some(function(o){return o.value===val;});}
+function make(tag,txt,cls){var el=document.createElement(tag);if(txt)el.textContent=txt;if(cls)el.className=cls;return el;}
+function anchor(id,label){var a=make("a",label+" →","pilot-secondary");a.href="#"+id;return a;}
+function roleById(id){return roles.find(function(r){return r.id===id;});}
+function currentRole(){return roleById($("msmPilotRole").value);}
+function selectValue(node,value){if(!hasOption(node,value))return false;if(node.value!==value){node.value=value;node.dispatchEvent(new Event("change",{bubbles:true}));}return true;}
+function stage(){var el=$("msmPilotStage"),a=stageAdvice[el.value]||stageAdvice.explore,out=$("msmPilotStageAdvice");out.replaceChildren(make("strong",a[0]),make("p",a[1]),anchor(a[2],a[3]));}
+function preview(){var r=currentRole(),box=$("msmPilotRolePreview"),button=$("msmPilotApplyRole");button.disabled=!r;box.hidden=!r;if(!r){box.replaceChildren();return;}box.replaceChildren(make("strong",r.title),make("p","Employer skill signals: "+r.skills),make("p","Next: research related job titles and employers, practice a role-specific work sample, and build your search plan."));[["roles","Job titles"],["pathway-employers","Employers"],["mre-demand-skills","Skills"],["curriculum","Courses"],["msm-evidence-lab","Work samples"],["career-planning-calendar","Recruiting calendar"],["strategies","Search plan"]].forEach(function(pair){box.appendChild(anchor(pair[0],pair[1]));});$("msmPilotRoleStatus").textContent="";}
+function applyRole(){var r=currentRole();if(!r)return;var demand=$("mreDemandRole"),lab=$("msmLabRole"),plan=$("msmPlanTarget"),demandStage=$("mreDemandStage"),builder=Array.from(document.querySelectorAll("#se-role-grid .se-role-btn")).find(function(b){return (b.getAttribute("onclick")||"").indexOf("'"+r.builderKey+"'")>=0;});var status=$("msmPilotRoleStatus");
+if(!hasOption(lab,r.id)||!hasOption(plan,r.planValue)||!demand||!demandStage||!builder||!roleById(demand.value)){status.textContent="Some tools are still loading or unavailable. Try again when the role profiles have loaded; you can still use each tool separately.";return;}
+var labDraft=lab.value!==r.id&&(["msmLabArtifact","msmLabNotes","msmLabOwnership","msmLabValidation","msmLabAction"].some(function(id){var el=$(id);return el&&el.value.trim();})||!!document.querySelector("#msmLabChecklist input:checked"));
+var otherDraft=(plan.value&&plan.value!==r.planValue)||(document.querySelector("#se-role-grid .se-role-btn.selected")&& !builder.classList.contains("selected"))||demand.value!==r.id;
+if((labDraft||otherDraft)&&!window.confirm("Apply this role to all four tools? Changing a role can reset the selected skills, practice draft or plan choices. Copy any work you want to keep first.")){status.textContent="No tool choices were changed.";return;}
+if(!hasOption(demand,r.id))selectValue(demandStage,"all");
+var ok=selectValue(demand,r.id)&&selectValue(lab,r.id)&&selectValue(plan,r.planValue);
+if(!builder.classList.contains("selected"))builder.click();
+status.textContent=ok?"Role applied to the skills explorer, Work Sample Lab, Skill Builder and Job Search Plan. You can adjust each tool independently.":"Some role settings could not be applied; check the individual tools.";
+track("apply","shared_role");}
+function checklist(){var items=Array.from(document.querySelectorAll("[data-pilot-check]")),key="wfusb-msm-preparation-v1",saved;try{saved=JSON.parse(safeGet(key)||"[]");}catch(e){saved=[];}if(Array.isArray(saved))items.forEach(function(c,i){c.checked=saved[i]===true;});
+function update(){var states=items.map(function(c){return c.checked;}),n=states.filter(Boolean).length;$("msmPilotProgress").value=n;$("msmPilotProgressText").textContent=n+" / "+items.length;safeSet(key,JSON.stringify(states));}
+items.forEach(function(c){c.addEventListener("change",function(){update();track("change","readiness_checklist");});});$("msmPilotReset").addEventListener("click",function(){if(!window.confirm("Reset your preparation checklist on this device?"))return;items.forEach(function(c){c.checked=false;});update();track("reset","readiness_checklist");});update();}
+function nav(){var menu=$("msmPilotMenu"),links=$("msmPilotNavLinks"),buttons=Array.from(links.querySelectorAll(".nav-drop-toggle"));function closeGroups(except){buttons.forEach(function(b){if(b!==except){b.setAttribute("aria-expanded","false");b.parentNode.classList.remove("pilot-nav-open");}});}
+function setMenu(open){menu.setAttribute("aria-expanded",String(open));links.classList.toggle("pilot-menu-open",open);if(!open)closeGroups();}
+menu.addEventListener("click",function(){setMenu(menu.getAttribute("aria-expanded")!=="true");});
+buttons.forEach(function(b){b.addEventListener("click",function(){var open=b.getAttribute("aria-expanded")!=="true";closeGroups(b);b.setAttribute("aria-expanded",String(open));b.parentNode.classList.toggle("pilot-nav-open",open);});});
+document.addEventListener("click",function(e){if(!e.target.closest(".msm-pilot-nav")){setMenu(false);}else if(e.target.closest("#msmPilotNavLinks a")){setMenu(false);}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&e.target.closest(".msm-pilot-nav")){var b=buttons.find(function(x){return x.getAttribute("aria-expanded")==="true";});if(b){closeGroups();b.focus();}else if(menu.getAttribute("aria-expanded")==="true"){setMenu(false);menu.focus();}}});
+var media=window.matchMedia("(max-width:1150px)");if(media.addEventListener)media.addEventListener("change",function(){setMenu(false);});
+function active(){var hash=location.hash||"#pathway-explorer";links.querySelectorAll("a").forEach(function(a){if(a.getAttribute("href")===hash)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});buttons.forEach(function(b){b.parentNode.classList.toggle("pilot-nav-current",Array.from(b.parentNode.querySelectorAll("a")).some(function(a){return a.getAttribute("href")===hash;}));});}
+window.addEventListener("hashchange",active);window.addEventListener("popstate",active);document.addEventListener("click",function(e){if(e.target.closest('a[href^="#"]'))setTimeout(active,0);});active();}
+function disclose(parent,nodes,label){if(!parent||!nodes.length)return;var d=make("details",null,"pilot-disclosure pilot-extra-detail"),s=make("summary",label),body=make("div",null,"pilot-disclosure-content");parent.insertBefore(d,nodes[0]);d.append(s,body);nodes.forEach(function(n){body.appendChild(n);});}
+function collapseContent(){var table=$("overview").querySelector(".skills-table");if(table){var card=table.closest(".card");if(card&&card.parentElement)disclose(card.parentElement,[card],"See the full employment breakdown");}
+["trends","industries","timelines"].forEach(function(id){var region=$(id),section=region&&region.querySelector(".section");if(!section)return;var children=Array.from(section.children),first=children.findIndex(function(el){return el.matches(".section-header");});if(first<0)return;var rest=children.slice(first+1);var i=rest.findIndex(function(el){return !el.matches(".return-link-row,.timeline-source-note,.data-source-note");});if(i>=0)disclose(section,rest.slice(i),"Explore detailed "+(id==="timelines"?"hiring data":"historical data"));});
+document.querySelectorAll("#employer-cards>.employer-card, #role-cards>.job-card").forEach(function(card){var children=Array.from(card.children),top=children.findIndex(function(el){return el.matches(".employer-card-top");});if(top>=0&&children.length>top+2)disclose(card,children.slice(top+2),"See details and related resources");});
+["overview","pathways","trends","industries","employers","roles","mre-demand-skills","msm-evidence-lab","skills","timelines","strategies","story","linkedin-learning","research"].forEach(function(id){var el=$(id);if(!el)return;var inner=el.matches(".section")?el:el.querySelector(".section")||el;if(inner.querySelector(":scope > .pilot-section-return"))return;var row=make("div",null,"pilot-section-return");row.appendChild(anchor("pathway-explorer","Back to your career dashboard"));inner.appendChild(row);});}
+function openForHash(hash){if(!hash||hash.charAt(0)!=="#")return;var el=$(hash.slice(1));if(!el)return;for(var p=el.parentElement;p;p=p.parentElement){if(p.tagName==="DETAILS")p.open=true;}}
+function init(){nav();var sel=$("msmPilotStage");var stored=safeGet("wfusb-msm-stage-v1");if(hasOption(sel,stored))sel.value=stored;stage();sel.addEventListener("change",function(){safeSet("wfusb-msm-stage-v1",sel.value);stage();track("select","career_stage");});$("msmPilotRole").addEventListener("change",preview);$("msmPilotApplyRole").addEventListener("click",applyRole);preview();checklist();collapseContent();openForHash(location.hash);
+document.addEventListener("click",function(e){var link=e.target.closest('a[href^="#"]');if(link)openForHash(link.getAttribute("href"));},true);window.addEventListener("hashchange",function(){openForHash(location.hash);});window.addEventListener("popstate",function(){openForHash(location.hash);});
+document.addEventListener("toggle",function(e){var el=e.target;if(el.matches&&el.matches("[data-pilot-skill-category]")&&el.open)track("expand","skill_category_"+el.dataset.pilotSkillCategory);},true);
+document.addEventListener("click",function(e){if(e.target.closest("#msmLabGenerate"))track("click","work_sample_brief");if(e.target.closest(".pilot-coach-nav,.pilot-coach a"))track("click","meet_career_coach");});
+/* Existing internal navigation uses pushState; report the resulting section to existing analytics without sending form values. */
+var lastHash=location.hash;document.addEventListener("click",function(e){if(!e.target.closest('a[href^="#"]'))return;setTimeout(function(){if(location.hash!==lastHash){lastHash=location.hash;window.dispatchEvent(new Event("hashchange"));}},0);});window.addEventListener("hashchange",function(){lastHash=location.hash;});window.addEventListener("popstate",function(){lastHash=location.hash;});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
 </body>
 </html>
