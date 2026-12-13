@@ -80,18 +80,25 @@ function render(){
  $("#msmLabResume").textContent=data.resume;
  $("#msmLabChecklist").innerHTML=checklist().map(function(c,i){return '<label class="msm-lab-check"><input type="checkbox" data-msm-check="'+i+'" '+(done[selected+"-"+i]?"checked":"")+'><span>'+escape(c)+'</span></label>';}).join("");
  updateProgress();
- $("#msmLabStatus").textContent="Role selected. Your written draft and checklist remain in this browser until you navigate away or refresh.";
+ $("#msmLabStatus").textContent="Role selected. Your written draft and checklist stay in memory during this visit, including when switching roles. Download your brief before refreshing or leaving the site.";
 }
+/* Role-specific practice drafts remain in memory during this visit; nothing is uploaded or stored across reloads. */
+var roleDrafts=Object.create(null);
+var draftFields=["msmLabNotes","msmLabArtifact","msmLabOwnership","msmLabValidation","msmLabAction","msmLabScope","msmLabTimeline"];
+var draftDefaults=null;
 function setRole(id,scroll){
  if(!byId[id])return;
- reflectFromFields();
- selected=id;state().value=id;done={};
- // Drafts are specific to a role; avoid accidentally carrying claims across role families.
- ["msmLabNotes","msmLabArtifact","msmLabOwnership","msmLabValidation","msmLabAction"].forEach(function(k){$("#"+k).value="";});
- profile={notes:"",artifact:"",ownership:"",validation:"",action:""};
- var preview=$("#msmLabBrief");if(preview){preview.hidden=true;$("#msmLabResult").textContent="";}
- render();
- if(scroll){window.location.hash="msm-evidence-lab";$("#msm-evidence-lab").scrollIntoView({behavior:"smooth",block:"start"});}
+ if(!draftDefaults){draftDefaults={};draftFields.forEach(function(k){draftDefaults[k]=$("#"+k).tagName==="SELECT"?$("#"+k).options[0].value:"";});}
+ if(id!==selected){
+  var saved={};draftFields.forEach(function(k){saved[k]=$("#"+k).value;});roleDrafts[selected]=saved;
+  selected=id;var next=roleDrafts[id]||draftDefaults;
+  draftFields.forEach(function(k){$("#"+k).value=next[k]||"";});
+  reflectFromFields();
+  var preview=$("#msmLabBrief");if(preview){preview.hidden=true;$("#msmLabResult").textContent="";}
+  state().value=id;render();
+ }else{state().value=id;}
+ $("#msmLabStatus").textContent="Drafts and checklist progress are kept separately for each role during this visit. Download your brief before refreshing or leaving the site.";
+ if(scroll){if(typeof window.msmNavigate==="function")window.msmNavigate("#msm-evidence-lab");else{window.location.hash="msm-evidence-lab";$("#msm-evidence-lab").scrollIntoView({behavior:"auto",block:"start"});}}
 }
 function textBrief(){
  reflectFromFields();
