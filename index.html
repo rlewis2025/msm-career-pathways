@@ -1749,26 +1749,26 @@ html{scroll-padding-top:90px}
 @media(max-width:700px){#top.msm-hero-v3 .hero-inner{grid-template-columns:1fr!important;min-height:0}#top .msm-hero-copy{padding:24px 18px 17px}#top.msm-hero-v3 .hero-title{font-size:clamp(34px,9vw,46px)!important;margin-bottom:11px!important}#top.msm-hero-v3 .hero-subtitle{font-size:16px!important;margin-bottom:11px!important}#top .msm-hero-pillars{font-size:12px;margin-bottom:14px;gap:3px 8px}#top .msm-hero-pillars span+span:before{margin-right:8px}#top .msm-hero-actions{gap:7px}#top .msm-hero-action{font-size:12.5px;padding:9px 12px;min-height:44px}#top .msm-hero-action i{font-size:17px}#top .msm-hero-art{height:clamp(148px,44vw,225px)}#top .msm-hero-art img{object-position:50% 18%}#top .msm-hero-art:after{background:linear-gradient(180deg,#191919,transparent 24%),linear-gradient(0deg,rgba(25,25,25,.25),transparent 24%)}#top.msm-hero-v3:after{display:none}}
 @media(prefers-reduced-motion:reduce){#top .msm-hero-action{transition:none}}
 </style>
-<style id="msm-hero-selected-css">
-/* Full selected banner artwork on desktop, accessible native links over the depicted buttons. */
-@media(min-width:1001px){
-#top.msm-hero-selected .hero-inner{display:block!important;position:relative;max-width:1440px!important;min-height:0!important;aspect-ratio:1280/548;overflow:hidden}
-#top.msm-hero-selected .msm-hero-art{position:absolute;inset:0;z-index:0}
-#top.msm-hero-selected .msm-hero-art img{object-fit:contain;object-position:center}
-#top.msm-hero-selected .msm-hero-art:after,#top.msm-hero-selected:after{display:none}
-#top.msm-hero-selected .msm-hero-copy{position:absolute;inset:0;width:100%;height:100%;align-self:stretch;padding:0;z-index:2;pointer-events:none}
-#top.msm-hero-selected .hero-eyebrow,#top.msm-hero-selected .hero-title,#top.msm-hero-selected .hero-subtitle,#top.msm-hero-selected .msm-hero-pillars{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
-#top.msm-hero-selected .msm-hero-actions{position:absolute;left:3.1%;top:53.4%;width:39.3%;height:7.4%;display:grid;grid-template-columns:32.8% 28.7% 35.5%;gap:1.5%}
-#top.msm-hero-selected .msm-hero-action{pointer-events:auto;position:relative;min-height:0;padding:0;border:0;background:transparent;color:transparent!important;font-size:0;gap:0;box-shadow:none}
-#top.msm-hero-selected .msm-hero-action i{display:none}
-#top.msm-hero-selected .msm-hero-action:hover{background:#ffffff18;color:transparent!important;outline:2px solid #ffe2a0}
-}
-@media(max-width:1000px){
-#top.msm-hero-selected .hero-inner{grid-template-columns:1fr!important;min-height:0}
-#top.msm-hero-selected .msm-hero-art{height:clamp(180px,45vw,360px)}
-#top.msm-hero-selected .msm-hero-art img{width:160%;height:100%;left:auto;right:0;object-fit:cover;object-position:right center}
-#top.msm-hero-selected .msm-hero-art:after{background:linear-gradient(180deg,#191919,transparent 20%)}
-}
+<style id="mre-rollout-hero-css">
+#top.mre-rollout-hero .hero-inner{grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr)!important;max-width:1440px!important;min-height:310px}
+#top.mre-rollout-hero .msm-hero-art{align-self:center;aspect-ratio:16/9;width:100%;background:#191919}
+#top.mre-rollout-hero .msm-hero-art img{object-fit:contain;object-position:center}
+#top.mre-rollout-hero .msm-hero-art:after{background:linear-gradient(90deg,rgba(25,25,25,.26),transparent 8%)}
+#top.mre-rollout-hero .hero-title{font-size:clamp(35px,4.3vw,64px)!important}
+#top.mre-rollout-hero .msm-hero-copy{padding-right:12px}
+#msm-main>.section.pilot-home,#msm-main #msm-dashboard-v2{max-width:1200px;margin-left:auto;margin-right:auto}
+#msm-main .pilot-original-guide .hero{margin:10px 0;border-radius:8px}
+#msm-main .pilot-original-guide .hero h2{color:#fff;font-family:'Source Serif 4',Georgia,serif;font-size:25px}
+#msm-main .pilot-original-guide .hero .hero-subtitle{color:#f3ede1}
+#msm-main .pilot-original-guide .hero .hero-inner{padding:20px;display:block}
+#msm-main .pilot-original-guide .hero .hero-stats{margin-top:15px}
+#msm-main .pilot-original-guide>.pilot-disclosure-content .section{padding-left:0;padding-right:0}
+.msm-pilot-nav .nav-dropdown{min-width:265px}
+#msm-main .pilot-disclosure .mini-grid,#msm-main .pilot-disclosure .pathway-employer-grid{margin-top:5px}
+@media(max-width:1000px){#top.mre-rollout-hero .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+@media(max-width:700px){#top.mre-rollout-hero .hero-inner{grid-template-columns:1fr!important;min-height:0}#top.mre-rollout-hero .msm-hero-art{height:auto;aspect-ratio:16/9}#top.mre-rollout-hero .msm-hero-art:after{background:linear-gradient(180deg,#19191955,transparent 10%)}#top.mre-rollout-hero .hero-title{font-size:clamp(34px,9vw,46px)!important}}
+/* Frame the photograph only. The original left side contains baked-in labels. */
+#top.mre-rollout-hero .msm-hero-art img{inset:-9% 0 auto auto;width:179%;max-width:none;height:136%;object-fit:cover;object-position:right center}
 </style>
 </head>
 <body>
@@ -1783,7 +1783,7 @@ html{scroll-padding-top:90px}
 </a><button class="pilot-mobile-menu" id="msmPilotMenu" type="button" aria-expanded="false" aria-controls="msmPilotNavLinks"><i class="ti ti-menu-2" aria-hidden="true"></i> Menu</button><div class="nav-links" id="msmPilotNavLinks"><a class="nav-link" href="#pathway-explorer">Home</a><div class="nav-item"><button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls="msmPilotDrop0">Career Navigator <i aria-hidden="true" class="ti ti-chevron-down"></i></button><div id="msmPilotDrop0" class="nav-dropdown"><a class="nav-link" href="#career-navigator">View Career Navigator</a><a class="nav-link" href="#pathways">Explore career paths</a><a class="nav-link" href="#overview">Where graduates work</a><a class="nav-link" href="#pathway-employers">Employers by career path</a><a class="nav-link" href="#employers">Explore employers</a><a class="nav-link" href="#roles">Job titles</a><a class="nav-link" href="#trends">Career outcomes &amp; trends</a><a class="nav-link" href="#industries">Industries</a><a class="nav-link" href="#research">Job search resources</a></div></div><div class="nav-item"><button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls="msmPilotDrop1">Readiness Accelerator <i aria-hidden="true" class="ti ti-chevron-down"></i></button><div id="msmPilotDrop1" class="nav-dropdown nav-dropdown-right"><a class="nav-link" href="#readiness-accelerator">View Readiness Accelerator</a><a class="nav-link" href="#mre-demand-skills">Explore In-Demand Skills</a><a class="nav-link" href="#skills">Build Skills Through Coursework</a><a class="nav-link" href="#linkedin-learning">Learn with LinkedIn Learning</a><a class="nav-link" href="#msm-evidence-lab">Demonstrate Skills Through Work Samples</a></div></div><div class="nav-item"><button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls="msmPilotDrop2">Career Execution Platform <i aria-hidden="true" class="ti ti-chevron-down"></i></button><div id="msmPilotDrop2" class="nav-dropdown nav-dropdown-right"><a class="nav-link" href="#career-execution">View Career Execution Platform</a><a class="nav-link" href="#strategies">Build a job search plan</a><a class="nav-link" href="#career-planning-calendar">Career planning calendar</a><a class="nav-link" href="#timelines">Hiring timelines</a><a class="nav-link" href="#story">Tell my career story</a><a class="nav-link" href="#msm-readiness-checklist">My preparation checklist</a></div></div><a class="nav-link" href="#msm-my-pathway">My Pathway</a><a class="nav-link" href="#msm-readiness-checklist">My Progress</a></div><a class="pilot-coach-nav" href="https://wfu.joinhandshake.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="coach_link">Meet Your Career Coach</a></div></nav>
 <main id="msm-main" tabindex="-1">
 <!-- HERO -->
-<div class="hero msm-hero-v3 msm-hero-selected" id="top">
+<div class="hero msm-hero-v3 mre-rollout-hero" id="top">
 <div class="hero-inner msm-hero-layout">
 <div class="msm-hero-copy">
 <p class="hero-eyebrow">WFUSB · MSM Career Pathways</p>
